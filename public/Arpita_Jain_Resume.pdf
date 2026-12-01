@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1976 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 54 750 Tm
+(ARPITA JAIN) Tj
+/F1 11 Tf
+1 0 0 1 54 726 Tm
+(AI/ML Enthusiast & Developer  |  BTech Computer Science Student) Tj
+/F1 9 Tf
+1 0 0 1 54 708 Tm
+(GitHub: github.com/arpita-jain-placeholder  |  LinkedIn: linkedin.com/in/arpita-jain-placeholder  |  Email: arpita.jain.dev@example.com) Tj
+/F2 12 Tf
+1 0 0 1 54 684 Tm
+(SUMMARY) Tj
+/F1 10 Tf
+1 0 0 1 54 668 Tm
+(BTech Computer Science student passionate about Artificial Intelligence and Machine Learning,) Tj
+/F1 10 Tf
+1 0 0 1 54 654 Tm
+(building intelligent data-driven systems and responsive web applications.) Tj
+/F2 12 Tf
+1 0 0 1 54 632 Tm
+(TECHNICAL SKILLS) Tj
+/F1 10 Tf
+1 0 0 1 54 616 Tm
+(Languages: Python, Java, C++, SQL) Tj
+/F1 10 Tf
+1 0 0 1 54 602 Tm
+(AI / ML & Data: Scikit-learn, Pandas, NumPy, Power BI) Tj
+/F1 10 Tf
+1 0 0 1 54 588 Tm
+(Web & Frameworks: React, Flask, FastAPI  |  Tools: Git) Tj
+/F2 12 Tf
+1 0 0 1 54 566 Tm
+(PROJECTS) Tj
+/F2 10 Tf
+1 0 0 1 54 550 Tm
+(ResumeIQ - AI-Powered ATS Resume Analyzer) Tj
+/F1 10 Tf
+1 0 0 1 54 536 Tm
+(Built an AI-powered ATS resume analyzer to evaluate resume alignment and optimization.) Tj
+/F2 10 Tf
+1 0 0 1 54 518 Tm
+(Careerlyst - Intelligent Career & Job Matching Platform) Tj
+/F1 10 Tf
+1 0 0 1 54 504 Tm
+(Developed an intelligent career and job matching platform connecting skills to opportunities.) Tj
+/F2 10 Tf
+1 0 0 1 54 486 Tm
+(CartIQ - ML-Based Laptop Recommendation System) Tj
+/F1 10 Tf
+1 0 0 1 54 472 Tm
+(Created a machine learning recommendation system for personalized laptop selection.) Tj
+/F2 10 Tf
+1 0 0 1 54 454 Tm
+(SaathiWay AI - Journey Safety Solution \(Top 25 at Vedathon 2.0\)) Tj
+/F1 10 Tf
+1 0 0 1 54 440 Tm
+(Engineered a journey safety solution recognized among the Top 25 teams at Vedathon 2.0.) Tj
+/F2 12 Tf
+1 0 0 1 54 418 Tm
+(ACHIEVEMENTS & LEADERSHIP) Tj
+/F1 10 Tf
+1 0 0 1 54 402 Tm
+(- Vedathon 2.0: Top 25 out of 400+ teams \(SaathiWay AI\)) Tj
+/F1 10 Tf
+1 0 0 1 54 388 Tm
+(- Discurso Masters: Public Speaking Head) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002279 00000 n 
+0000002349 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2424
+%%EOF

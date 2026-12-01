@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F4F2ED;
+  --color-ivory-muted: #ECEAE5;
+  --color-charcoal: #20252B;
+  --color-slate-muted: #747A81;
+  --color-navy-dark: #171B25;
+  --color-emerald-accent: #38B98A;
+  --color-lime-soft: #B7F77A;
+  --color-violet-accent: #9C82EA;
+  --color-border-light: #E3E1DC;
+}
+
+@layer base {
+  html {
+    background-color: #F4F2ED;
+    color: #20252B;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F4F2ED;
+    color: #20252B;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38B98A;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Delicate architectural grid for warm ivory sections */
+.bg-ivory-grid {
+  background-image:
+    linear-gradient(to right, rgba(32, 37, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 37, 43, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* Fine dot matrix for dark contrast panels */
+.bg-dark-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Dark contrast surface panel */
+.dark-panel {
+  background: linear-gradient(155deg, #1D2230 0%, #171B25 55%, #12151E 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -20px rgba(23, 27, 37, 0.45);
+}
+
+/* Light editorial card shadow */
+.light-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E3E1DC;
+  box-shadow: 0 10px 30px -18px rgba(32, 37, 43, 0.12);
+}
+
+/* Expressive gradient accent for light backgrounds */
+.text-gradient-brand {
+  background: linear-gradient(120deg, #20252B 0%, #38B98A 55%, #9C82EA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar matching warm ivory + emerald */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEAE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C5BC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38B98A;
+}
