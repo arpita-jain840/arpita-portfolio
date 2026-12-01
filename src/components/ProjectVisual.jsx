@@ -8,14 +8,14 @@ function ResumeIQVisual() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-8 -top-8 h-40 w-40 rounded-full bg-[#38B98A]/25 blur-2xl"
+        className="pointer-events-none absolute -left-8 -top-8 h-40 w-40 rounded-full bg-[#38B98A]/25 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
         aria-hidden="true"
       />
 
       {/* Resume Analysis Dashboard Mockup */}
       <div className="relative grid w-full max-w-[380px] grid-cols-12 gap-3">
         {/* Left: Parsed Resume Document */}
-        <div className="relative col-span-7 overflow-hidden rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5 shadow-lg">
+        <div className="relative col-span-7 overflow-hidden rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5 shadow-lg transition-colors duration-300 group-hover:border-[#38B98A]/35">
           <div className="mb-2.5 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#38B98A]" />
@@ -55,8 +55,8 @@ function ResumeIQVisual() {
           />
         </div>
 
-        {/* Right: ATS Score & Insights */}
-        <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5">
+        {/* Right: ATS Signal Gauge & Insights */}
+        <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5 transition-colors duration-300 group-hover:border-[#38B98A]/35">
           <div className="flex flex-col items-center">
             <svg viewBox="0 0 80 80" className="h-14 w-14" aria-hidden="true">
               <circle
@@ -91,7 +91,7 @@ function ResumeIQVisual() {
               <span className="text-[#38B98A]">Aligned</span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              <div className="h-full w-4/5 rounded-full bg-[#38B98A]" />
+              <div className="h-full w-4/5 rounded-full bg-[#38B98A] transition-all duration-500 group-hover:w-[92%]" />
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ function CareerlystVisual() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#9C82EA]/25 blur-2xl"
+        className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#9C82EA]/25 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
         aria-hidden="true"
       />
 
@@ -124,7 +124,6 @@ function CareerlystVisual() {
           </linearGradient>
         </defs>
 
-        {/* Bipartite Vector Curves */}
         <path
           d="M94 36 C 165 36, 195 44, 250 42"
           fill="none"
@@ -156,13 +155,15 @@ function CareerlystVisual() {
         />
 
         <motion.circle
+          cx="94"
+          cy="36"
           r="3.2"
           fill="#B7F77A"
-          animate={{ cx: [94, 250], cy: [36, 42], opacity: [0, 1, 0] }}
+          initial={{ x: 0, y: 0, opacity: 0 }}
+          animate={{ x: [0, 156], y: [0, 6], opacity: [0, 1, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
         />
 
-        {/* Candidate Skill Nodes */}
         {[
           { cy: 36, label: 'Skills' },
           { cy: 75, label: 'Profile' },
@@ -189,7 +190,6 @@ function CareerlystVisual() {
           </g>
         ))}
 
-        {/* Matched Job Role Cards */}
         {[
           { cy: 42, title: 'AI / ML Role', badge: 'Top Fit', accent: '#38B98A' },
           { cy: 106, title: 'Data Role', badge: 'Matched', accent: '#9C82EA' },
@@ -242,13 +242,13 @@ function CartIQVisual() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-8 left-6 h-36 w-36 rounded-full bg-[#38B98A]/25 blur-2xl"
+        className="pointer-events-none absolute -bottom-8 left-6 h-36 w-36 rounded-full bg-[#38B98A]/25 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
         aria-hidden="true"
       />
 
       <div className="relative grid w-full max-w-[370px] grid-cols-12 gap-3">
         {/* Spec Matrix */}
-        <div className="col-span-7 rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5">
+        <div className="col-span-7 rounded-2xl border border-white/12 bg-[#10141D]/90 p-3.5 transition-colors duration-300 group-hover:border-white/25">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="font-mono text-[9.5px] uppercase tracking-wider text-slate-300">
               ML Spec Filter
@@ -263,7 +263,7 @@ function CartIQVisual() {
                 </span>
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
                   <div
-                    className={`h-full rounded-full ${spec.color}`}
+                    className={`h-full rounded-full transition-all duration-500 ${spec.color}`}
                     style={{ width: spec.width }}
                   />
                 </div>
@@ -273,7 +273,7 @@ function CartIQVisual() {
         </div>
 
         {/* Recommended Laptop Preview */}
-        <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-[#38B98A]/40 bg-[#38B98A]/10 p-3.5">
+        <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-[#38B98A]/40 bg-[#38B98A]/10 p-3.5 transition-all duration-300 group-hover:border-[#B7F77A]/60 group-hover:bg-[#38B98A]/15">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[9px] uppercase tracking-wider text-[#B7F77A]">
               Top Match
@@ -282,7 +282,7 @@ function CartIQVisual() {
           </div>
 
           <div className="my-2 flex items-center justify-center">
-            <div className="w-20">
+            <div className="w-20 transition-transform duration-300 group-hover:-translate-y-0.5">
               <div className="h-10 rounded-t-lg border border-[#38B98A]/50 bg-[#0F151E] p-1.5">
                 <div className="h-full w-full rounded bg-gradient-to-br from-[#38B98A]/35 via-[#B7F77A]/15 to-[#9C82EA]/30" />
               </div>
@@ -328,11 +328,9 @@ function SaathiWayVisual() {
           </linearGradient>
         </defs>
 
-        {/* Subtle Coordinate Grid Lines */}
         <line x1="20" y1="75" x2="340" y2="75" stroke="rgba(255,255,255,0.05)" />
         <line x1="180" y1="15" x2="180" y2="135" stroke="rgba(255,255,255,0.05)" />
 
-        {/* Alternate Dashed Path */}
         <path
           d="M42 114 Q 145 128, 220 96 T 316 36"
           fill="none"
@@ -341,7 +339,6 @@ function SaathiWayVisual() {
           strokeDasharray="5 5"
         />
 
-        {/* Optimal Safe Corridor */}
         <path
           d="M42 114 C 100 98, 126 48, 186 56 C 240 62, 260 34, 316 36"
           fill="none"
@@ -350,27 +347,26 @@ function SaathiWayVisual() {
           strokeLinecap="round"
         />
 
-        {/* Traveling Safety Beacon */}
         <motion.circle
+          cx="42"
+          cy="114"
           r="4.5"
           fill="#B7F77A"
+          initial={{ x: 0, y: 0, opacity: 0.65 }}
           animate={{
-            cx: [42, 186, 316],
-            cy: [114, 56, 36],
+            x: [0, 144, 274],
+            y: [0, -58, -78],
             opacity: [0.65, 1, 0.65],
           }}
           transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
         />
 
-        {/* Origin */}
         <circle cx="42" cy="114" r="8" fill="#10141D" stroke="#38B98A" strokeWidth="2.5" />
         <circle cx="42" cy="114" r="3" fill="#38B98A" />
 
-        {/* Safe Checkpoint */}
         <circle cx="186" cy="56" r="15" fill="rgba(56,185,138,0.16)" />
         <circle cx="186" cy="56" r="7.5" fill="#10141D" stroke="#B7F77A" strokeWidth="2.2" />
 
-        {/* Destination */}
         <circle cx="316" cy="36" r="14" fill="rgba(156,130,234,0.2)" />
         <circle cx="316" cy="36" r="7.5" fill="#10141D" stroke="#9C82EA" strokeWidth="2.5" />
         <circle cx="316" cy="36" r="2.8" fill="#9C82EA" />

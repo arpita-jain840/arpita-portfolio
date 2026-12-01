@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#F4F2ED] pt-28 pb-16 sm:pt-32 sm:pb-20"
+      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#F4F2ED] pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
       {/* Subtle Ivory Mesh Grid + Soft Emerald & Violet Ambient Glows */}
       <div
@@ -24,16 +24,16 @@ export function Hero() {
       />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Deep Charcoal Typography + Emerald/Violet Highlights */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
             {/* Role Badge */}
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#E3E1DC] bg-white px-4 py-1.5 shadow-xs">
+            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#E3E1DC] bg-white px-4 py-1.5 shadow-xs">
               <Sparkles
                 className="h-3.5 w-3.5 text-[#38B98A]"
                 aria-hidden="true"
@@ -44,7 +44,7 @@ export function Hero() {
             </div>
 
             {/* Large ARPITA JAIN Focus Typography */}
-            <h1 className="font-display text-5xl font-bold tracking-[-0.03em] text-[#20252B] sm:text-6xl lg:text-[4.85rem] lg:leading-[0.96]">
+            <h1 className="font-display text-[2.95rem] font-bold tracking-[-0.035em] text-[#20252B] sm:text-6xl lg:text-[4.65rem] lg:leading-[0.96]">
               <span className="block">ARPITA</span>
               <span className="text-gradient-brand block">JAIN</span>
             </h1>
@@ -52,15 +52,14 @@ export function Hero() {
             {/* Bold Introduction */}
             <p className="mt-5 font-display text-xl font-semibold tracking-tight text-[#20252B] sm:text-2xl lg:text-[1.75rem]">
               Building{' '}
-              <span className="underline decoration-[#38B98A]/55 decoration-2 underline-offset-4">
+              <span className="underline decoration-[#38B98A]/60 decoration-2 underline-offset-4">
                 intelligent experiences
               </span>{' '}
-              with{' '}
-              <span className="text-[#6E52C7]">AI</span>.
+              with <span className="text-[#6E52C7]">AI</span>.
             </p>
 
             {/* Concise Copy */}
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#747A81] sm:text-[1.0625rem]">
+            <p className="mt-3.5 max-w-xl text-base leading-relaxed text-[#5D636A] sm:text-[1.0625rem]">
               {PROFILE.tagline}
             </p>
 
@@ -108,7 +107,7 @@ export function Hero() {
             </div>
 
             {/* Subtle Metadata Strip */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E3E1DC] pt-6 font-mono text-xs text-[#747A81]">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E3E1DC] pt-5 font-mono text-xs text-[#747A81]">
               <span className="inline-flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#38B98A]" />
                 {PROFILE.degree}
@@ -126,9 +125,9 @@ export function Hero() {
 
           {/* Right Column: Contrasting Dark Gradient AI Panel */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.97, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
             <NeuralGraphic />

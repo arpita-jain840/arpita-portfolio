@@ -18,5 +18,5 @@ npm run preview
 
 ## Customization
 
-- Update contact URLs, email, and project repository links in `src/data/portfolioData.js`.
-- Replace `public/Arpita_Jain_Resume.pdf` with your latest resume PDF.
+- Update placeholder GitHub, LinkedIn, repository, and live demo URLs in `src/data/portfolioData.js`.
+- Replace `public/resume.pdf` with your latest resume PDF.

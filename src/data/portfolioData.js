@@ -1,5 +1,5 @@
 // Centralized portfolio content for Arpita Jain.
-// Replace placeholder URLs and email below with your live profiles when ready.
+// Replace placeholder GitHub, LinkedIn, repository, and live demo URLs with your live links.
 
 export const PROFILE = {
   name: 'Arpita Jain',
@@ -12,10 +12,10 @@ export const PROFILE = {
     'I am a BTech Computer Science student passionate about Artificial Intelligence and Machine Learning. I enjoy taking ideas from raw datasets and predictive models to polished, intuitive software interfaces.',
     'Across projects ranging from ATS resume analysis and intelligent job matching to laptop recommendation engines and journey safety solutions, my goal is to make applied AI genuinely useful and accessible.',
   ],
-  resumeUrl: '/Arpita_Jain_Resume.pdf',
+  resumeUrl: '/resume.pdf',
   resumeFileName: 'Arpita_Jain_Resume.pdf',
-  // Placeholder contact links — update with your actual handles
-  email: 'arpita.jain.dev@example.com',
+  email: 'arpijain990@gmail.com',
+  // Placeholder profile URLs — replace with your actual GitHub & LinkedIn URLs
   githubUrl: 'https://github.com/arpita-jain-placeholder',
   linkedinUrl: 'https://www.linkedin.com/in/arpita-jain-placeholder',
 };
@@ -81,10 +81,15 @@ export const PROJECTS = [
     subtitle: 'AI-Powered ATS Resume Analyzer',
     description:
       'An AI-powered resume evaluation platform built to analyze resumes against Applicant Tracking System criteria, surfacing keyword alignment and structured optimization insights.',
+    highlights: [
+      'Analyzes resume content against Applicant Tracking System (ATS) criteria',
+      'Surfaces keyword alignment and actionable optimization insights',
+      'Built with a FastAPI inference service and responsive React interface',
+    ],
     category: 'AI / NLP',
     accent: 'emerald',
     tags: ['Python', 'Scikit-learn', 'FastAPI', 'React'],
-    // Placeholder repository link — update with your real GitHub repository URL
+    // Placeholder repository & demo links — replace with live URLs when published
     repoUrl: 'https://github.com/arpita-jain-placeholder/resumeiq',
     demoUrl: null,
     highlight: null,
@@ -96,10 +101,15 @@ export const PROJECTS = [
     subtitle: 'Intelligent Career & Job Matching Platform',
     description:
       'A smart career discovery and job matching platform designed to align candidate skills and profiles with relevant opportunities using data-driven matching logic.',
+    highlights: [
+      'Aligns candidate skill profiles with relevant career opportunities',
+      'Uses structured data-driven matching logic via Python and Pandas',
+      'Clean web experience powered by Flask and React',
+    ],
     category: 'Intelligent Matching',
     accent: 'violet',
     tags: ['Python', 'Pandas', 'Flask', 'React'],
-    // Placeholder repository link — update with your real GitHub repository URL
+    // Placeholder repository & demo links — replace with live URLs when published
     repoUrl: 'https://github.com/arpita-jain-placeholder/careerlyst',
     demoUrl: null,
     highlight: null,
@@ -111,10 +121,15 @@ export const PROJECTS = [
     subtitle: 'ML-Based Laptop Recommendation System',
     description:
       'A machine learning recommendation engine that filters, scores, and ranks laptops tailored to user workloads, hardware preferences, and budget constraints.',
+    highlights: [
+      'Filters and ranks laptops based on user workloads and specifications',
+      'Incorporates budget constraints into ML-driven recommendation scoring',
+      'Engineered with Python, Scikit-learn, NumPy, and Pandas',
+    ],
     category: 'Recommendation ML',
     accent: 'emerald',
     tags: ['Python', 'Scikit-learn', 'NumPy', 'Pandas'],
-    // Placeholder repository link — update with your real GitHub repository URL
+    // Placeholder repository & demo links — replace with live URLs when published
     repoUrl: 'https://github.com/arpita-jain-placeholder/cartiq',
     demoUrl: null,
     highlight: null,
@@ -126,10 +141,15 @@ export const PROJECTS = [
     subtitle: 'Intelligent Journey Safety Solution',
     description:
       'An AI-assisted journey safety solution engineered to support safer travel decisions and commuter confidence. Recognized among the Top 25 teams at Vedathon 2.0.',
+    highlights: [
+      'Selected among the Top 25 teams out of 400+ teams at Vedathon 2.0',
+      'Supports safer travel route decisions and commuter confidence',
+      'Full-stack architecture built with Python, FastAPI, React, and ML',
+    ],
     category: 'Applied AI',
     accent: 'hybrid',
     tags: ['Python', 'FastAPI', 'React', 'ML'],
-    // Placeholder repository link — update with your real GitHub repository URL
+    // Placeholder repository & demo links — replace with live URLs when published
     repoUrl: 'https://github.com/arpita-jain-placeholder/saathiway-ai',
     demoUrl: null,
     highlight: 'Top 25 · Vedathon 2.0',

@@ -52,16 +52,10 @@ export function Achievements() {
                       <div>
                         <p
                           className={`font-display text-4xl font-bold tracking-tight sm:text-5xl ${
-                            isEmerald ? 'text-[#20252B]' : 'text-[#20252B]'
+                            isEmerald ? 'text-[#248A64]' : 'text-[#6E52C7]'
                           }`}
                         >
-                          <span
-                            className={
-                              isEmerald ? 'text-[#248A64]' : 'text-[#6E52C7]'
-                            }
-                          >
-                            {item.stat}
-                          </span>
+                          {item.stat}
                         </p>
                         <span
                           className={`mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${

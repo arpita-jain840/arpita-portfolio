@@ -9,7 +9,12 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 160) {
+        setActiveSection('');
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -31,7 +36,7 @@ export function Navbar() {
           }
         });
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -42,30 +47,38 @@ export function Navbar() {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-3 sm:top-4 z-50 px-4 sm:px-6 pointer-events-none">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#171B25] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white pointer-events-auto"
+        className="pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#171B25] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
 
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border px-4 sm:px-5 transition-all duration-300 ${
+        className={`pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border px-4 transition-all duration-300 sm:px-5 ${
           scrolled
-            ? 'border-[#E3E1DC] bg-white/85 backdrop-blur-xl shadow-[0_12px_32px_-12px_rgba(32,37,43,0.14)]'
-            : 'border-[#E3E1DC]/80 bg-[#F4F2ED]/80 backdrop-blur-md shadow-[0_8px_24px_-14px_rgba(32,37,43,0.08)]'
+            ? 'border-[#E3E1DC] bg-white/90 shadow-[0_12px_32px_-12px_rgba(32,37,43,0.16)] backdrop-blur-xl'
+            : 'border-[#E3E1DC]/85 bg-[#F4F2ED]/85 shadow-[0_8px_24px_-14px_rgba(32,37,43,0.08)] backdrop-blur-md'
         }`}
       >
         {/* Brand Monogram */}
         <a
           href="#top"
+          onClick={() => setMobileOpen(false)}
           className="group inline-flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-[#20252B] sm:text-base"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#171B25] font-mono text-xs font-semibold text-[#B7F77A] shadow-sm transition-transform duration-300 group-hover:scale-105">
@@ -82,6 +95,7 @@ export function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
                   className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     isActive
                       ? 'text-white'
@@ -91,7 +105,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="active-nav-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       className="absolute inset-0 -z-10 rounded-full bg-[#171B25] shadow-sm"
                     />
                   )}
@@ -113,7 +127,7 @@ export function Navbar() {
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFileName}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#E3E1DC] bg-[#F4F2ED] px-4 py-1.5 text-xs font-semibold text-[#20252B] transition-all hover:border-[#38B98A] hover:bg-[#38B98A]/10 hover:text-[#171B25]"
+            className="hidden items-center gap-2 rounded-full border border-[#E3E1DC] bg-[#F4F2ED] px-4 py-1.5 text-xs font-semibold text-[#20252B] transition-all hover:border-[#38B98A] hover:bg-[#38B98A]/10 hover:text-[#171B25] sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5 text-[#38B98A]" aria-hidden="true" />
             <span>Resume</span>
@@ -154,6 +168,7 @@ export function Navbar() {
                   <a
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive
@@ -179,7 +194,7 @@ export function Navbar() {
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#171B25] px-4 py-2.5 text-sm font-semibold text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#171B25] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#232938]"
               >
                 <Download className="h-4 w-4 text-[#B7F77A]" aria-hidden="true" />
                 <span>Download Resume</span>

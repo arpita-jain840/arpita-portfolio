@@ -85,22 +85,28 @@ export function NeuralGraphic() {
 
   const isEdgeHighlighted = (a, b) => a === activeId || b === activeId;
 
+  const handleKeyDown = (e, nodeId) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setActiveId(nodeId);
+    }
+  };
+
   return (
     <div className="relative mx-auto w-full max-w-[440px]">
-      {/* Subtle Emerald + Violet Ambient Glow Behind Dark Panel */}
       <div
         className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#38B98A]/25 via-transparent to-[#9C82EA]/25 blur-2xl"
         aria-hidden="true"
       />
 
-      <div className="dark-panel relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
+      <div className="dark-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 sm:p-6">
         <div
           className="pointer-events-none absolute inset-0 bg-dark-dots opacity-45"
           aria-hidden="true"
         />
 
         {/* Panel Top Bar */}
-        <div className="relative mb-3 flex items-center justify-between">
+        <div className="relative mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#B7F77A]" />
             <span className="font-mono text-[11px] uppercase tracking-widest text-slate-300">
@@ -116,8 +122,8 @@ export function NeuralGraphic() {
         <svg
           viewBox="0 0 380 296"
           className="relative h-auto w-full select-none"
-          role="img"
-          aria-label="Interactive AI neural architecture visualization"
+          role="group"
+          aria-label="Interactive AI neural pipeline visualization. Select a node to inspect its role."
         >
           <defs>
             <linearGradient id="synapseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -168,16 +174,18 @@ export function NeuralGraphic() {
                 />
                 {highlighted && (
                   <motion.circle
+                    cx={from.x}
+                    cy={from.y}
                     r="2.8"
                     fill="#B7F77A"
-                    initial={{ cx: from.x, cy: from.y, opacity: 0.9 }}
+                    initial={{ x: 0, y: 0, opacity: 0 }}
                     animate={{
-                      cx: [from.x, to.x],
-                      cy: [from.y, to.y],
+                      x: [0, to.x - from.x],
+                      y: [0, to.y - from.y],
                       opacity: [0, 1, 0],
                     }}
                     transition={{
-                      duration: 1.7,
+                      duration: 1.8,
                       repeat: Infinity,
                       delay: (idx % 3) * 0.28,
                       ease: 'easeInOut',
@@ -194,19 +202,26 @@ export function NeuralGraphic() {
             return (
               <g
                 key={node.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                aria-label={`${node.label}, applied in ${node.project}`}
                 onMouseEnter={() => setActiveId(node.id)}
+                onFocus={() => setActiveId(node.id)}
                 onClick={() => setActiveId(node.id)}
-                className="cursor-pointer"
+                onKeyDown={(e) => handleKeyDown(e, node.id)}
+                className="cursor-pointer outline-none"
               >
                 {isActive && (
                   <motion.circle
                     cx={node.x}
                     cy={node.y}
-                    r={r + 9}
+                    r={r + 8}
                     fill={node.color}
                     fillOpacity="0.2"
-                    animate={{ scale: [1, 1.18, 1] }}
+                    animate={{ scale: [1, 1.16, 1] }}
                     transition={{ duration: 2.2, repeat: Infinity }}
+                    style={{ transformOrigin: `${node.x}px ${node.y}px` }}
                   />
                 )}
                 <circle
@@ -228,7 +243,7 @@ export function NeuralGraphic() {
                   y={node.y + r + 15}
                   textAnchor="middle"
                   className="fill-slate-200 font-mono text-[9px]"
-                  style={{ opacity: isActive ? 1 : 0.7 }}
+                  style={{ opacity: isActive ? 1 : 0.72 }}
                 >
                   {node.label}
                 </text>
@@ -238,20 +253,20 @@ export function NeuralGraphic() {
         </svg>
 
         {/* Active Node Status Readout */}
-        <div className="relative mt-2 flex items-center justify-between rounded-2xl border border-white/10 bg-[#10141D]/90 px-4 py-2.5">
-          <div>
+        <div className="relative mt-2 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#10141D]/90 px-4 py-2.5">
+          <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
               Active Layer
             </p>
-            <p className="text-xs font-semibold text-white">
+            <p className="truncate text-xs font-semibold text-white">
               {activeNode.label}
             </p>
           </div>
-          <div className="text-right">
+          <div className="min-w-0 text-right">
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
               Applied In
             </p>
-            <p className="font-mono text-xs font-medium text-[#B7F77A]">
+            <p className="truncate font-mono text-xs font-medium text-[#B7F77A]">
               {activeNode.project}
             </p>
           </div>
