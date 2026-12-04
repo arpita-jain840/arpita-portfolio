@@ -1,24 +1,37 @@
-// Centralized portfolio content for Arpita Jain.
-// Replace placeholder GitHub, LinkedIn, repository, and live demo URLs with your live links.
+
+// ==========================================
+// ARPITA JAIN | PORTFOLIO DATA
+// ==========================================
 
 export const PROFILE = {
   name: 'Arpita Jain',
-  role: 'AI/ML Enthusiast & Developer',
-  degree: 'BTech Computer Science Student',
-  heroStatement: 'Building intelligent experiences with AI.',
+  role: 'AI/ML Developer & Computer Science Student',
+  degree: 'BTech Computer Science Engineering',
+  college: 'ADGIPS, IPU University',
+
+  heroStatement: 'Building intelligent solutions with AI.',
+
   tagline:
-    'Designing practical machine learning pipelines and pairing them with fast, responsive web engineering.',
+    'Exploring Artificial Intelligence, Machine Learning and software development to turn ideas into practical, impactful products.',
+
   aboutParagraphs: [
-    'I am a BTech Computer Science student passionate about Artificial Intelligence and Machine Learning. I enjoy taking ideas from raw datasets and predictive models to polished, intuitive software interfaces.',
-    'Across projects ranging from ATS resume analysis and intelligent job matching to laptop recommendation engines and journey safety solutions, my goal is to make applied AI genuinely useful and accessible.',
+    'I am a third-year Computer Science Engineering student at ADGIPS, IPU University, passionate about Artificial Intelligence, Machine Learning and building meaningful technology.',
+    'I enjoy developing projects that solve real-world problems — from AI-powered resume analysis and intelligent career matching to machine learning recommendation systems. I believe in learning by building, experimenting and continuously improving my skills.'
   ],
+
   resumeUrl: '/resume.pdf',
   resumeFileName: 'Arpita_Jain_Resume.pdf',
+
   email: 'arpijain990@gmail.com',
-  // Placeholder profile URLs — replace with your actual GitHub & LinkedIn URLs
-  githubUrl: 'https://github.com/arpita-jain-placeholder',
-  linkedinUrl: 'https://www.linkedin.com/in/arpita-jain-placeholder',
+
+  githubUrl: 'https://github.com/arpita-jain840',
+  linkedinUrl: 'https://www.linkedin.com/in/arpita-jain-922a58321',
 };
+
+
+// ==========================================
+// NAVIGATION
+// ==========================================
 
 export const NAV_LINKS = [
   { label: 'About', href: '#about', index: '01' },
@@ -28,50 +41,72 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '#contact', index: '05' },
 ];
 
+
+// ==========================================
+// SKILLS
+// ==========================================
+
 export const SKILL_GROUPS = [
   {
-    id: 'ml-data',
+    id: 'ai-ml',
     title: 'AI, ML & Data Science',
-    subtitle: 'Modeling, feature engineering & visual analytics',
+    subtitle: 'Building intelligent systems and data-driven solutions',
     accent: 'emerald',
     items: [
-      { name: 'Scikit-learn', note: 'ML Pipelines' },
-      { name: 'Pandas', note: 'Data Wrangling' },
+      { name: 'Python', note: 'AI & ML Development' },
+      { name: 'Scikit-learn', note: 'Machine Learning' },
+      { name: 'Pandas', note: 'Data Analysis' },
       { name: 'NumPy', note: 'Numerical Computing' },
-      { name: 'Power BI', note: 'Data Visualization' },
+      { name: 'Matplotlib', note: 'Data Visualization' },
+      { name: 'Power BI', note: 'Business Intelligence' },
     ],
   },
+
   {
-    id: 'languages',
+    id: 'programming',
     title: 'Programming Languages',
-    subtitle: 'Algorithmic problem solving & structured data',
+    subtitle: 'Core programming and problem solving',
     accent: 'violet',
     items: [
-      { name: 'Python', note: 'AI & Backend' },
-      { name: 'Java', note: 'OOP & Core CS' },
-      { name: 'C++', note: 'Algorithms' },
-      { name: 'SQL', note: 'Relational Queries' },
+      { name: 'Python', note: 'Programming' },
+      { name: 'Java', note: 'Object-Oriented Programming' },
+      { name: 'C++', note: 'Data Structures & Algorithms' },
+      { name: 'SQL', note: 'Database Queries' },
     ],
   },
+
   {
     id: 'web-backend',
-    title: 'Web & API Engineering',
-    subtitle: 'Serving models & crafting modern interfaces',
+    title: 'Web & Backend Development',
+    subtitle: 'Building interfaces and backend services',
     accent: 'emerald',
     items: [
-      { name: 'React', note: 'Interactive UI' },
-      { name: 'FastAPI', note: 'High-Speed APIs' },
-      { name: 'Flask', note: 'Lightweight Services' },
+      { name: 'React', note: 'Frontend Development' },
+      { name: 'Flask', note: 'Python Backend' },
+      { name: 'FastAPI', note: 'API Development' },
+      { name: 'HTML & CSS', note: 'Web Fundamentals' },
     ],
   },
+
   {
-    id: 'tooling',
-    title: 'Developer Workflow',
-    subtitle: 'Collaborative source management',
+    id: 'databases-tools',
+    title: 'Databases & Developer Tools',
+    subtitle: 'Working with data and development workflows',
     accent: 'violet',
-    items: [{ name: 'Git', note: 'Version Control' }],
+    items: [
+      { name: 'MySQL', note: 'Relational Database' },
+      { name: 'SQLite', note: 'Database Management' },
+      { name: 'MongoDB', note: 'NoSQL Database' },
+      { name: 'Git & GitHub', note: 'Version Control' },
+      { name: 'VS Code', note: 'Development Environment' },
+    ],
   },
 ];
+
+
+// ==========================================
+// PROJECTS
+// ==========================================
 
 export const PROJECTS = [
   {
@@ -79,104 +114,160 @@ export const PROJECTS = [
     number: '01',
     title: 'ResumeIQ',
     subtitle: 'AI-Powered ATS Resume Analyzer',
+
     description:
-      'An AI-powered resume evaluation platform built to analyze resumes against Applicant Tracking System criteria, surfacing keyword alignment and structured optimization insights.',
+      'An AI-powered resume analysis platform that evaluates resumes against ATS criteria and provides structured feedback to help candidates improve their resumes.',
+
     highlights: [
-      'Analyzes resume content against Applicant Tracking System (ATS) criteria',
-      'Surfaces keyword alignment and actionable optimization insights',
-      'Built with a FastAPI inference service and responsive React interface',
+      'Analyzes resume content and checks important ATS-related elements',
+      'Identifies missing information, weak keywords and improvement areas',
+      'Includes AI-powered resume rewriting and cover letter generation',
+      'Built with Flask backend and React-based frontend',
     ],
+
     category: 'AI / NLP',
     accent: 'emerald',
-    tags: ['Python', 'Scikit-learn', 'FastAPI', 'React'],
-    // Placeholder repository & demo links — replace with live URLs when published
-    repoUrl: 'https://github.com/arpita-jain-placeholder/resumeiq',
-    demoUrl: null,
-    highlight: null,
+
+    tags: ['Python', 'Flask', 'React', 'Gemini API'],
+
+    repoUrl: 'https://github.com/arpita-jain840/ResumeIQ',
+    demoUrl: 'https://resumeiq-br96.onrender.com',
+
+    highlight: 'AI-Powered Resume Analysis',
   },
+
   {
     id: 'careerlyst',
     number: '02',
     title: 'Careerlyst',
     subtitle: 'Intelligent Career & Job Matching Platform',
+
     description:
-      'A smart career discovery and job matching platform designed to align candidate skills and profiles with relevant opportunities using data-driven matching logic.',
+      'An intelligent career discovery platform designed to connect candidates with relevant opportunities by analyzing their profiles, skills and job preferences.',
+
     highlights: [
-      'Aligns candidate skill profiles with relevant career opportunities',
-      'Uses structured data-driven matching logic via Python and Pandas',
-      'Clean web experience powered by Flask and React',
+      'Extracts relevant information from candidate profiles and resumes',
+      'Uses Sentence Transformers for semantic similarity-based matching',
+      'Ranks opportunities according to candidate preferences and skills',
+      'Built using FastAPI, SQLite and Python-based AI components',
     ],
-    category: 'Intelligent Matching',
+
+    category: 'AI-Powered Matching',
     accent: 'violet',
-    tags: ['Python', 'Pandas', 'Flask', 'React'],
-    // Placeholder repository & demo links — replace with live URLs when published
-    repoUrl: 'https://github.com/arpita-jain-placeholder/careerlyst',
+
+    tags: [
+      'Python',
+      'FastAPI',
+      'SQLite',
+      'Sentence Transformers',
+    ],
+
+    repoUrl: null,
     demoUrl: null,
-    highlight: null,
+
+    highlight: 'Intelligent Job Matching',
   },
+
   {
     id: 'cartiq',
     number: '03',
     title: 'CartIQ',
     subtitle: 'ML-Based Laptop Recommendation System',
+
     description:
-      'A machine learning recommendation engine that filters, scores, and ranks laptops tailored to user workloads, hardware preferences, and budget constraints.',
+      'A machine learning-based laptop recommendation system that processes laptop specifications and helps users discover suitable devices based on their preferences and budget.',
+
     highlights: [
-      'Filters and ranks laptops based on user workloads and specifications',
-      'Incorporates budget constraints into ML-driven recommendation scoring',
-      'Engineered with Python, Scikit-learn, NumPy, and Pandas',
+      'Processes and cleans real-world laptop product data',
+      'Performs feature engineering on hardware specifications',
+      'Uses Scikit-learn preprocessing and machine learning techniques',
+      'Generates recommendations based on user requirements',
     ],
-    category: 'Recommendation ML',
+
+    category: 'Machine Learning',
     accent: 'emerald',
-    tags: ['Python', 'Scikit-learn', 'NumPy', 'Pandas'],
-    // Placeholder repository & demo links — replace with live URLs when published
-    repoUrl: 'https://github.com/arpita-jain-placeholder/cartiq',
+
+    tags: [
+      'Python',
+      'Scikit-learn',
+      'Pandas',
+      'NumPy',
+    ],
+
+    repoUrl: 'https://github.com/arpita-jain840/CartIQ',
     demoUrl: null,
-    highlight: null,
+
+    highlight: 'ML Recommendation Engine',
   },
+
   {
     id: 'saathiway-ai',
     number: '04',
     title: 'SaathiWay AI',
-    subtitle: 'Intelligent Journey Safety Solution',
+    subtitle: 'AI-Assisted Journey Safety Solution',
+
     description:
-      'An AI-assisted journey safety solution engineered to support safer travel decisions and commuter confidence. Recognized among the Top 25 teams at Vedathon 2.0.',
+      'A journey safety solution designed to help commuters make safer travel decisions through route risk assessment, safety indicators and a guardian dashboard.',
+
     highlights: [
-      'Selected among the Top 25 teams out of 400+ teams at Vedathon 2.0',
-      'Supports safer travel route decisions and commuter confidence',
-      'Full-stack architecture built with Python, FastAPI, React, and ML',
+      'Designed a journey safety and route risk assessment experience',
+      'Includes risk scores, contributing factors and warning indicators',
+      'Features a Guardian Dashboard concept for journey monitoring',
+      'Recognized among the Top 25 teams at Vedathon 2.0 out of 400+ teams',
     ],
+
     category: 'Applied AI',
     accent: 'hybrid',
-    tags: ['Python', 'FastAPI', 'React', 'ML'],
-    // Placeholder repository & demo links — replace with live URLs when published
-    repoUrl: 'https://github.com/arpita-jain-placeholder/saathiway-ai',
-    demoUrl: null,
+
+    tags: [
+      'Python',
+      'React',
+      'AI',
+      'Risk Assessment',
+    ],
+
+    repoUrl: null,
+    demoUrl: 'https://saathi-way-ai.vercel.app',
+
     highlight: 'Top 25 · Vedathon 2.0',
   },
 ];
+
+
+// ==========================================
+// ACHIEVEMENTS
+// ==========================================
 
 export const ACHIEVEMENTS = [
   {
     id: 'vedathon',
     index: '01',
+
     stat: 'Top 25',
     statSub: 'of 400+ teams',
+
     title: 'Vedathon 2.0 Finalist',
     context: 'SaathiWay AI · Hackathon Recognition',
+
     accent: 'emerald',
+
     description:
-      'Selected among the Top 25 teams out of 400+ competing teams for designing and building SaathiWay AI, an intelligent journey safety solution.',
+      'Selected among the Top 25 teams out of 400+ participating teams at Vedathon 2.0 for developing SaathiWay AI, a journey safety solution.',
   },
+
   {
     id: 'discurso',
     index: '02',
+
     stat: 'Head',
     statSub: 'Public Speaking',
+
     title: 'Discurso Masters',
     context: 'Leadership & Communication',
+
     accent: 'violet',
+
     description:
-      'Led public speaking programming, workshops, and communication initiatives as the Public Speaking Head at Discurso Masters.',
+      'Served as Public Speaking Head at Discurso Masters, contributing to public speaking initiatives, communication activities and leadership experiences.',
   },
 ];
